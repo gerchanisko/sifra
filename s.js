@@ -29,6 +29,16 @@ async function openLevel(answer, fetchFn = fetch) {
   }
 }
 
+// Hráči často napíšou celou rozluštěnou větu: zkusí se celá i každé slovo zvlášť (od konce).
+async function openAny(text, fetchFn = fetch) {
+  const words = text.split(/\s+/).filter(Boolean).reverse();
+  for (const w of [text, ...(words.length > 1 ? words : [])]) {
+    const level = await openLevel(w, fetchFn);
+    if (level) return { level, hit: w };
+  }
+  return { level: null, hit: null };
+}
+
 if (typeof document !== "undefined") {
   const box = document.getElementById("lvl");
   const input = document.getElementById("a");
@@ -37,12 +47,12 @@ if (typeof document !== "undefined") {
   document.getElementById("f").addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "Chvilku…";
-    const level = await openLevel(input.value);
+    const { level, hit } = await openAny(input.value);
     if (!level) {
       status.textContent = "To není ono. Zkus to znovu.";
       return;
     }
-    localStorage.setItem("sifra", input.value);
+    localStorage.setItem("sifra", hit);
     input.value = "";
     status.textContent = "Správně!";
     box.innerHTML = level.html;
@@ -59,4 +69,4 @@ if (typeof document !== "undefined") {
   if (saved) openLevel(saved).then((l) => { if (l) box.innerHTML = l.html; });
 }
 
-if (typeof module !== "undefined") module.exports = { openLevel };
+if (typeof module !== "undefined") module.exports = { openLevel, openAny };
