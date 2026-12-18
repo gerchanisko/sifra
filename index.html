@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šifra</title>
+<style>
+body { max-width: 40em; margin: 1em auto; padding: 0 1em; font-size: 1.1em; }
+pre.c { font-size: 1.3em; white-space: pre-wrap; word-break: break-word; }
+input, button { font-size: 1em; }
+</style>
+</head>
+<body>
+<h1>Šifra</h1>
+<div id="lvl">
+<p>Někde je schovaný poklad. Cestu k němu ukáže pět šifer. Každá šifra skrývá slovo, a to slovo napiš do políčka dole. První je nejlehčí:</p>
+<pre class="c">APAM ovols ej ěnárb ínvrp k čílK</pre>
+<details><summary>Nápověda</summary><p>Zkus to číst odzadu.</p></details>
+
+</div>
+<hr>
+<form id="f" autocomplete="off">
+<label>Slovo: <input id="a" autocapitalize="off"></label> <button>Zkusit</button>
+<p id="s"></p>
+</form>
+<hr>
+<p><small><a href="#" id="reset">začít znovu</a></small></p>
+<script src="s.js"></script>
+</body>
+</html>
